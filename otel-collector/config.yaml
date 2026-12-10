@@ -33,6 +33,12 @@ exporters:
   otlphttp/loki:
     endpoint: http://loki:3100/otlp
 
+  prometheus:
+    endpoint: 0.0.0.0:9464
+    namespace: kubernetes
+    resource_to_telemetry_conversion:
+      enabled: true
+
 service:
   pipelines:
     traces:
@@ -43,4 +49,9 @@ service:
     logs:
       receivers: [filelog/docker, otlp]
       processors: [batch]
-      exporters: [otlphttp/loki]    
+      exporters: [otlphttp/loki]
+
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [prometheus]
